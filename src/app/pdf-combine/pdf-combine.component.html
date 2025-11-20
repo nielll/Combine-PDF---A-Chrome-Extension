@@ -1,0 +1,145 @@
+<div class="bg-gray-50 font-sans flex flex-col min-h-screen py-8 px-4">
+  <div class="max-w-4xl mx-auto w-full bg-white rounded-lg shadow-lg overflow-hidden">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-4">
+      <h1 class="text-2xl font-bold">PDF Combine - Convert and Merge</h1>
+      <p class="text-red-100 text-sm mt-1">Kombiniere und konvertiere PDFs, Bilder und Dokumente</p>
+    </div>
+    
+    <!-- File List Section -->
+  <div class="p-3 max-h-[300px] overflow-y-auto">
+    <table class="w-full border-collapse text-xs">
+      <thead>
+        <tr class="bg-gray-50 border-b border-gray-300">
+          <th class="p-2 text-left font-semibold text-gray-800 text-[11px]">File Name</th>
+          <th class="p-2 text-left font-semibold text-gray-800 text-[11px]">Status</th>
+          <th class="p-2 text-left font-semibold text-gray-800 text-[11px]">Size/Value</th>
+          <th class="p-2 text-left font-semibold text-gray-800 text-[11px]">Type</th>
+          <th class="p-2 text-left font-semibold text-gray-800 text-[11px]"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (file of files(); track file.id; let i = $index) {
+          <tr 
+            class="hover:bg-gray-50 cursor-pointer"
+            (click)="openFilePreview(file, $event)"
+            [class.bg-blue-50]="selectedFile()?.id === file.id">
+            <td class="p-2 border-b border-gray-200">
+              <div class="flex items-center gap-2">
+                <div class="flex flex-col gap-0.5" (click)="$event.stopPropagation()">
+                  <button 
+                    (click)="moveFileUp(i)" 
+                    [disabled]="i === 0"
+                    class="bg-transparent border-none cursor-pointer text-xs text-gray-600 p-0.5 px-1 w-5 h-3.5 flex items-center justify-center hover:text-gray-800 hover:bg-gray-100 hover:rounded disabled:opacity-30 disabled:cursor-not-allowed"
+                    title="Nach oben">
+                    ↑
+                  </button>
+                  <button 
+                    (click)="moveFileDown(i)" 
+                    [disabled]="i === files().length - 1"
+                    class="bg-transparent border-none cursor-pointer text-xs text-gray-600 p-0.5 px-1 w-5 h-3.5 flex items-center justify-center hover:text-gray-800 hover:bg-gray-100 hover:rounded disabled:opacity-30 disabled:cursor-not-allowed"
+                    title="Nach unten">
+                    ↓
+                  </button>
+                </div>
+                <span class="flex-1 text-gray-800">{{ file.name }}</span>
+              </div>
+            </td>
+            <td class="p-2 border-b border-gray-200 text-green-600 font-medium">{{ file.status }}</td>
+            <td class="p-2 border-b border-gray-200 text-gray-600 font-mono">{{ file.size }}</td>
+            <td class="p-2 border-b border-gray-200 text-gray-600 text-[11px]">{{ file.type }}</td>
+            <td class="p-2 border-b border-gray-200 text-right" (click)="$event.stopPropagation()">
+              <button 
+                (click)="removeFile(file.id)"
+                class="bg-transparent border-none cursor-pointer text-xl text-gray-400 p-0 w-6 h-6 flex items-center justify-center rounded hover:bg-red-50 hover:text-red-500">
+                ×
+              </button>
+            </td>
+          </tr>
+        }
+        @if (isEmpty()) {
+          <tr>
+            <td colspan="5" class="p-5 text-center text-gray-400 italic">Keine Dateien hinzugefügt</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Drop Zone -->
+  <div 
+    [ngClass]="{
+      'border-red-500 bg-red-50 border-solid': isDragging(),
+      'border-red-400 hover:bg-red-50 hover:border-red-400': !isDragging()
+    }"
+    class="m-6 p-[60px] border-2 border-dashed rounded-lg bg-gray-50 text-center cursor-pointer transition-all flex flex-col items-center justify-center min-h-[250px]"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+    (click)="fileInput.click()">
+    <input 
+      #fileInput
+      type="file" 
+      multiple 
+      accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt"
+      (change)="onFileSelected($event)"
+      class="hidden">
+    <div class="text-6xl mb-4 opacity-60">📥</div>
+    <p class="text-gray-600 text-sm m-0">Drag document, PDF, or image file types here or click to browse</p>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="p-3 flex gap-2 border-t border-gray-200">
+    <button 
+      (click)="reset()"
+      class="px-5 py-2.5 border-none rounded-md text-sm font-medium cursor-pointer transition-all bg-gray-100 text-gray-800 hover:bg-gray-200">
+      Reset
+    </button>
+    <button 
+      (click)="convert()"
+      class="px-5 py-2.5 border-none rounded-md text-sm font-medium cursor-pointer transition-all bg-blue-600 text-white ml-auto hover:bg-blue-700 active:scale-[0.98]">
+      Convert
+    </button>
+  </div>
+
+  <!-- PDF Preview Modal -->
+  @if (isModalOpen()) {
+    <div 
+      class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
+      (click)="closeModal()">
+      <div 
+        class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col"
+        (click)="$event.stopPropagation()">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between p-4 border-b border-gray-200">
+          <h3 class="text-lg font-semibold text-gray-800">
+            {{ selectedFile()?.name }}
+          </h3>
+          <button 
+            (click)="closeModal()"
+            class="text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center rounded hover:bg-gray-100 transition-colors">
+            ×
+          </button>
+        </div>
+        
+        <!-- PDF Preview -->
+        <div class="flex-1 overflow-auto p-4 bg-gray-50">
+          @if (pdfPreviewUrl()) {
+            <div class="w-full h-full min-h-[600px] flex items-center justify-center">
+              <embed 
+                [src]="pdfPreviewUrl()!"
+                type="application/pdf"
+                class="w-full h-full min-h-[600px] border border-gray-300 rounded shadow-sm"
+                style="max-width: 100%; max-height: calc(90vh - 120px);">
+            </div>
+          } @else {
+            <div class="flex items-center justify-center h-full min-h-[600px]">
+              <p class="text-gray-500">PDF wird geladen...</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+  </div>
+</div>

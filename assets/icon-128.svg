@@ -1,0 +1,35 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="128" y2="128">
+      <stop offset="0%" stop-color="#E53E3E"/>
+      <stop offset="100%" stop-color="#C53030"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="16" fill="url(#bgGradient)"/>
+  
+  <!-- Shadow for documents -->
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Document 1 -->
+  <rect x="16" y="16" width="40" height="56" rx="4" fill="white" opacity="0.95" filter="url(#shadow)"/>
+  <line x1="28" y1="32" x2="44" y2="32" stroke="#E53E3E" stroke-width="4" stroke-linecap="round"/>
+  <line x1="28" y1="44" x2="44" y2="44" stroke="#E53E3E" stroke-width="4" stroke-linecap="round"/>
+  <line x1="28" y1="56" x2="36" y2="56" stroke="#E53E3E" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Document 2 (overlapping) -->
+  <rect x="32" y="32" width="40" height="56" rx="4" fill="white" opacity="0.95" filter="url(#shadow)"/>
+  <line x1="44" y1="48" x2="60" y2="48" stroke="#E53E3E" stroke-width="4" stroke-linecap="round"/>
+  <line x1="44" y1="60" x2="60" y2="60" stroke="#E53E3E" stroke-width="4" stroke-linecap="round"/>
+  <line x1="44" y1="72" x2="52" y2="72" stroke="#E53E3E" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Plus sign -->
+  <circle cx="88" cy="64" r="20" fill="white" filter="url(#shadow)"/>
+  <line x1="88" y1="52" x2="88" y2="76" stroke="#E53E3E" stroke-width="8" stroke-linecap="round"/>
+  <line x1="76" y1="64" x2="100" y2="64" stroke="#E53E3E" stroke-width="8" stroke-linecap="round"/>
+</svg>
+

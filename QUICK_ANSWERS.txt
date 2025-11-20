@@ -1,0 +1,39 @@
+CHROME WEB STORE DATENSCHUTZ-FORMULAR - SCHNELLANTWORTEN
+========================================================
+
+1. Sammelt deine Erweiterung persönliche oder sensible Benutzerdaten?
+   → NEIN
+
+2. Verwendet deine Erweiterung die Chrome-Storage-API?
+   → NEIN
+
+3. Verwendet deine Erweiterung Remote-Hosting?
+   → NEIN
+
+4. Verwendet deine Erweiterung verschlüsselte Verbindungen (HTTPS)?
+   → NEIN (keine Verbindungen)
+
+5. Gibt es eine Datenschutzerklärung?
+   → JA (URL: [Hier deine Privacy Policy URL eintragen])
+
+KURZBESCHREIBUNG (für das Formular):
+------------------------------------
+Diese Extension sammelt keine Daten. Alle Verarbeitungen erfolgen lokal im Browser.
+
+DETAILLIERTE BESCHREIBUNG (für das Formular):
+----------------------------------------------
+PDF Combine verarbeitet Dateien vollständig lokal im Browser des Benutzers. 
+Keine persönlichen Daten, Nutzungsstatistiken oder Datei-Inhalte werden 
+gesammelt, gespeichert oder übertragen. Die Extension verwendet keine 
+persistenten Speicher-APIs. Alle Daten existieren nur im Arbeitsspeicher 
+während der aktiven Nutzung und werden beim Schließen der Extension 
+automatisch gelöscht. Es werden keine Verbindungen zu externen Servern 
+hergestellt und keine Daten an Dritte weitergegeben.
+
+WICHTIG:
+--------
+- Privacy Policy muss online gehostet sein (z.B. GitHub Pages)
+- Verwende die PRIVACY_POLICY.html Datei
+- Sei ehrlich bei allen Angaben
+- Google prüft die Extension gründlich
+

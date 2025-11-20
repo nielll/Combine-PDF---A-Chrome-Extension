@@ -1,0 +1,49 @@
+PDF Combine - Convert and Merge
+
+Short Description (132 characters):
+Combine multiple documents (PDFs, images, text files) into a single PDF document.
+
+Detailed Description:
+
+PDF Combine is a Chrome extension with a single, clear purpose: Combine multiple documents into a single PDF document. The extension supports PDF files, images (PNG, JPEG, GIF, WebP), and text files. Images and text files are automatically converted to PDF so they can be included in the combined PDF.
+
+🎯 Single Purpose:
+
+Combine multiple documents into a single PDF.
+
+The extension allows you to:
+• Combine multiple PDF files into one PDF
+• Add images (PNG, JPEG, GIF, WebP) - automatically converted to PDF
+• Add text files (.txt) - automatically converted to PDF
+• Arrange files in your desired order
+• Download the combined PDF
+
+💡 Supporting Features:
+
+• Simple Drag & Drop Interface
+• Reorder files with simple buttons
+• PDF preview before combining
+• Fast and local - all processing happens in your browser
+• Privacy - no data is sent to servers
+
+🔒 Privacy:
+
+All file processing happens completely locally in your browser. No data is collected, stored, or transmitted to external servers. Your privacy is protected.
+
+⚡ Usage:
+
+1. Click on the extension icon in the Chrome toolbar
+2. Drag files into the drop area or click to browse
+3. Reorder files with the arrow buttons
+4. Click on a PDF row for a preview
+5. Click "Convert" to combine the files into one PDF
+6. The combined PDF will be automatically downloaded
+
+📋 Supported File Formats:
+
+• PDF (.pdf)
+• Images: PNG, JPEG, GIF, WebP
+• Text files (.txt)
+
+The extension is free and open source. Perfect for anyone who regularly needs to combine multiple documents into one PDF.
+
